@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KALZZPAYMENT</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#000;color:#fff;overflow:hidden}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:.6s;background-size:cover;background-position:center}
+.screen::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.screen>*{position:relative;z-index:1}
+#loading{background:#050505;z-index:10}
+#loading::before{display:none}
+.logo{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #38bdf8;box-shadow:0 0 35px #38bdf8;animation:pulse 1.2s infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.07)}}
+h1{font-size:34px;letter-spacing:2px;margin-top:18px;text-shadow:0 0 18px #38bdf8}
+.sub{letter-spacing:5px;color:#bae6fd;margin-top:6px;font-size:13px}
+#welcome{background-image:url('5e557381958951edcf3463ad54abfb38.jpg')}
+#payment{background-image:url('c115c001f00ee931c9e6d539d1d2ceeb.jpg');transform:translateX(100%)}
+.small{letter-spacing:4px;color:#e0f2fe}
+.big{font-size:38px;font-weight:900;line-height:1.15;margin:10px 20px;text-shadow:0 0 20px #000}
+.swipe{margin-top:35px;padding:13px 24px;border:1px solid #fff;border-radius:30px;background:rgba(255,255,255,.15);backdrop-filter:blur(8px);animation:geser 1.2s infinite alternate}
+@keyframes geser{from{transform:translateX(8px)}to{transform:translateX(-8px)}}
+.card{width:86%;max-width:380px;margin:9px;padding:20px;border-radius:20px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(12px);font-size:21px;font-weight:800;cursor:pointer}
+.card span{display:block;font-size:13px;font-weight:400;color:#e0f2fe;margin-top:5px}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:20;padding:20px}
+#modal img{width:92%;max-width:380px;border-radius:18px;background:#fff}
+.close{margin-top:18px;padding:12px 28px;border:0;border-radius:25px;font-weight:800}
+</style>
+</head>
+<body>
+
+<div class="screen" id="loading">
+<img class="logo" src="5e557381958951edcf3463ad54abfb38.jpg">
+<h1>KALZZPAYMENT</h1>
+<div class="sub">PREMIUM PAYMENT</div>
+</div>
+
+<div class="screen" id="welcome">
+<div class="small">WELCOME TO</div>
+<div class="big">PAYMENT BY<br>KALZZPAYMENT</div>
+<div class="swipe" onclick="masuk()">Geser Kiri untuk Masuk &larr;</div>
+</div>
+
+<div class="screen" id="payment">
+<div class="small">KALZZPAYMENT</div>
+<div class="big">Pilih Cara Bayar</div>
+<div class="card" onclick="salin('DANA')">DANA<span>081275933473 - pencet untuk salin</span></div>
+<div class="card" onclick="bukaQR()">QR All Payment<span>Semua e-wallet &amp; m-banking</span></div>
+<div class="card" onclick="salin('GoPay')">GoPay<span>081275933473 - pencet untuk salin</span></div>
+</div>
+
+<div id="modal">
+<img src="qr_ID1025429571702_27.12.26_1798342774_1798342774404.jpeg">
+<button class="close" onclick="tutupQR()">Tutup</button>
+</div>
+
+<script>
+setTimeout(function(){
+document.getElementById('loading').style.opacity='0';
+setTimeout(function(){document.getElementById('loading').style.display='none'},600);
+},2200);
+
+function masuk(){
+document.getElementById('welcome').style.transform='translateX(-100%)';
+document.getElementById('payment').style.transform='translateX(0)';
+}
+
+var xAwal=0;
+document.addEventListener('touchstart',function(e){xAwal=e.touches[0].clientX});
+document.addEventListener('touchend',function(e){
+if(xAwal-e.changedTouches[0].clientX>60) masuk();
+});
+
+function bukaQR(){document.getElementById('modal').style.display='flex'}
+function tutupQR(){document.getElementById('modal').style.display='none'}
+
+function salin(nama){
+navigator.clipboard.writeText('081275933473');
+alert('Nomor '+nama+' tersalin: 081275933473');
+}
+</script>
+</body>
+</html>
